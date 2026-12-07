@@ -167,18 +167,32 @@ def main():
     eintraege.sort(key=lambda x: x["datum"], reverse=True)
     hub = os.path.join(WURZEL, "wissen", "index.html")
     h = open(hub, encoding="utf-8").read()
-    block = "<!--NEWS-START-->\n" + "\n\n".join(karte(n) for n in eintraege) + "\n  <!--NEWS-ENDE-->"
-    if "<!--NEWS-START-->" in h:
-        h = re.sub(r"<!--NEWS-START-->.*?<!--NEWS-ENDE-->", lambda m: block, h, flags=re.S)
-    else:
-        marke = '  <a class="art-card" href="/wissen/tga-markt-2026-wer-kauft-wen/">'
-        if marke not in h:
-            raise SystemExit("Einfuegestelle in wissen/index.html nicht gefunden")
-        h = h.replace(marke, "  " + block + "\n\n" + marke, 1)
+    h, anzahl = uebersicht_sortieren(h, eintraege)
     with open(hub, "w", encoding="utf-8", newline="\n") as f:
         f.write(h)
-    print("Uebersicht aktualisiert:", len(eintraege), "Karten")
+    print("Uebersicht aktualisiert:", anzahl, "Karten")
     fachseiten_aktualisieren(eintraege)
+
+
+def uebersicht_sortieren(h, eintraege):
+    """Alle Karten (Branchennews und von Hand angelegte Artikel) gemeinsam nach Datum sortieren, neueste oben."""
+    muster = re.compile(r'  <a class="art-card" href="/wissen/([^/"]+)/">.*?</a>', re.S)
+    news = {n["slug"] for n in eintraege}
+    karten = [(n["datum"], karte(n)) for n in eintraege]
+    for m in muster.finditer(h):
+        if m.group(1) in news:
+            continue
+        d = re.search(r'<span class="k">[^<]*?(\d{1,2})\. (\w+) (\d{4})</span>', m.group(0))
+        if not d or d.group(2) not in MONATE:
+            raise SystemExit(f"wissen/index.html: Datum fehlt auf der Karte {m.group(1)}")
+        karten.append((f"{d.group(3)}-{MONATE.index(d.group(2)) + 1:02d}-{int(d.group(1)):02d}", m.group(0)))
+    karten.sort(key=lambda k: k[0], reverse=True)
+    h = re.sub(r"[ \t]*<!--NEWS-(START|ENDE)-->\n?", "", h)
+    treffer = list(muster.finditer(h))
+    if not treffer:
+        raise SystemExit("Keine Karten in wissen/index.html gefunden")
+    block = "  <!--NEWS-START-->\n" + "\n\n".join(k[1] for k in karten) + "\n  <!--NEWS-ENDE-->"
+    return h[:treffer[0].start()] + block + h[treffer[-1].end():], len(karten)
 
 
 def fachseiten_aktualisieren(eintraege):
