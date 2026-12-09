@@ -312,7 +312,7 @@ def haupt():
             if os.path.isfile(os.path.join(wissen_dir, name, "index.html")):
                 eintraege.append(f'  <url><loc>{BASIS}/wissen/{name}/</loc><lastmod>{HEUTE}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>')
     # SEO-Landingpages (Personalberatung/Headhunter): der Lauf schreibt die Sitemap jeden Tag neu, daher hier fest eingetragen
-    for slug, prio in (("tga-personalberatung-koeln", "0.9"), ("tga-headhunter-koeln", "0.9"),
+    for slug, prio in (("tga-personalberatung-koeln", "0.9"), ("tga-headhunter-koeln", "0.9"), ("personalberatung-gebaeudetechnik", "0.9"),
                        ("tga-headhunter-hls", "0.8"), ("tga-headhunter-elektrotechnik", "0.8"),
                        ("tga-headhunter-gebaeudeautomation", "0.8"),
                        ("tga-headhunter-kaelte-klima", "0.8"), ("tga-headhunter-brandschutz", "0.8")):

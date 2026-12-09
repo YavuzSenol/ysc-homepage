@@ -20,6 +20,7 @@ MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August"
 FACHSEITEN = {
     "tga-personalberatung-koeln": "TGA Personalberatung Köln",
     "tga-headhunter-koeln": "TGA Headhunter Köln",
+    "personalberatung-gebaeudetechnik": "Personalberatung Gebäudetechnik",
     "tga-headhunter-hls": "Headhunter HLS: Heizung, Lüftung, Sanitär",
     "tga-headhunter-elektrotechnik": "Headhunter Elektrotechnik",
     "tga-headhunter-kaelte-klima": "Headhunter Kälte und Klima",
