@@ -306,6 +306,76 @@ footer.foot a:hover{color:var(--ink)}
 footer.foot img{filter:brightness(0) opacity(.55)}
 .btn-ink,.nav-cta{background:var(--ink);color:#fff!important}
 </style>
+<style id="apple-v2">
+/* ===== Startseite v2: Regeln aus dem Skill apple-design (Material, Typografie, Feedback, Bewegung, Barrierefreiheit) ===== */
+:root{--spring:cubic-bezier(.22,1,.36,1);--glass:rgba(255,255,255,.66);--shadow-s:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.06);--shadow-l:0 2px 4px rgba(0,0,0,.04),0 24px 60px rgba(0,0,0,.10)}
+html{font-size:100%}
+body{font-size:1.0625rem;line-height:1.5}
+/* Typografie: Laufweite und Zeilenabstand je nach Groesse (gross = enger) */
+.hero h1{font-size:clamp(2.75rem,7.4vw,6.25rem);line-height:1.02;letter-spacing:-.045em;font-optical-sizing:auto}
+.these h2,.l-head h2,.prozess h2,.gewerke h2,.branchen h2,.ueber h2,.jobs h2{font-size:clamp(2rem,4.6vw,3.6rem);line-height:1.06;letter-spacing:-.038em}
+.kontakt h2{font-size:clamp(2.4rem,6vw,4.8rem);line-height:1.03;letter-spacing:-.042em}
+.hero-sub,.lead{font-size:clamp(1.1rem,1.6vw,1.35rem);line-height:1.42;letter-spacing:-.018em}
+p,.these-col p,.l-row .was,.b-cell p,.g-cell p,.p-step p{letter-spacing:-.008em}
+/* Material: Kopfzeile als Glas, keine harte Linie, weiche Kante beim Scrollen */
+header{background:rgba(255,255,255,.62)!important;backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border-bottom:0!important;box-shadow:0 1px 0 rgba(0,0,0,.05);transition:box-shadow .3s var(--spring),background .3s var(--spring)}
+header.scrolled{background:rgba(255,255,255,.78)!important;box-shadow:0 1px 0 rgba(0,0,0,.06),0 10px 30px rgba(0,0,0,.06)}
+.nav{transition:padding .35s var(--spring)}
+header.scrolled .nav{padding-top:7px;padding-bottom:7px}
+.nav-links a{position:relative;transition:color .2s}
+.nav-links a:not(.nav-cta)::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--spring)}
+.nav-links a:not(.nav-cta):hover::after{transform:scaleX(1)}
+/* Kopfbereich: weiches Licht statt flacher Flaeche, Zahlen als schwebendes Glas */
+.hero{background:radial-gradient(70% 55% at 50% 0%,rgba(239,152,115,.22),transparent 72%),radial-gradient(45% 40% at 90% 30%,rgba(120,150,255,.10),transparent 70%),#fbfbfd}
+.hero .wrap{padding:clamp(7rem,14vh,10rem) 0 clamp(7rem,13vh,9rem)}
+.stats{background:transparent!important;margin-top:-4.5rem;position:relative;z-index:3;padding-bottom:1rem}
+.stats .wrap{gap:1rem}
+.stat{background:var(--glass)!important;backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.7);box-shadow:var(--shadow-l);border-radius:28px;transition:transform .5s var(--spring),box-shadow .5s var(--spring)}
+.stat:hover{transform:translateY(-4px);box-shadow:0 2px 4px rgba(0,0,0,.05),0 34px 70px rgba(0,0,0,.14)}
+.stat b{font-size:clamp(2.2rem,4vw,3.1rem);letter-spacing:-.04em}
+/* Karten: groessere Flaeche = tiefer, Hover hebt an (Feder, kein Ruckeln) */
+.g-cell,.b-cell,.p-step,.weg{border-radius:28px;border:1px solid rgba(0,0,0,.04);box-shadow:var(--shadow-s);transition:transform .55s var(--spring),box-shadow .55s var(--spring),background .3s}
+.g-cell:hover,.b-cell:hover{transform:translateY(-6px);box-shadow:var(--shadow-l)}
+.b-cell,.p-step,.weg,.weg:first-child{background:#fff!important}
+.leistungen{background:var(--paper-deep)!important}
+.gewerke{background:#fff!important}
+.g-cell{background:var(--paper-deep)!important}
+.g-cell:hover{background:#fff!important}
+.p-steps{counter-reset:step}
+.l-row{transition:background .3s}
+/* Knoepfe: Rueckmeldung sofort beim Druecken, nicht erst beim Loslassen */
+.btn,.nav-cta{transition:transform .25s var(--spring),box-shadow .25s var(--spring),background .2s,opacity .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn:active,.nav-cta:active{transform:scale(.97);transition-duration:.1s}
+.btn-coral{background:linear-gradient(180deg,#f3a583,#ea8c64)!important;color:#1d1d1f;box-shadow:0 8px 22px rgba(239,152,115,.38)}
+.btn-coral:hover{box-shadow:0 12px 30px rgba(239,152,115,.5)}
+.btn-ghost{background:rgba(255,255,255,.6)!important;backdrop-filter:blur(10px)}
+a:focus-visible,button:focus-visible{outline:3px solid rgba(239,152,115,.7);outline-offset:3px;border-radius:10px}
+/* Auftritt der Abschnitte: Material erscheint (Unschaerfe und Groesse zusammen), keine harte Blende */
+.rv{opacity:0;transform:translateY(26px) scale(.985);filter:blur(8px);transition:opacity .9s var(--spring),transform .9s var(--spring),filter .9s var(--spring)}
+.rv.in{opacity:1;transform:none;filter:none}
+/* Portraet und Zitat ruhiger */
+.portrait img{box-shadow:var(--shadow-l)}
+.ueber .zitat{letter-spacing:-.01em}
+/* Kontakt: Glasflaeche */
+.kontakt{background:radial-gradient(60% 60% at 50% 0%,rgba(239,152,115,.16),transparent 70%),var(--paper-deep)!important}
+/* Barrierefreiheit: drei getrennte Signale */
+@media (prefers-reduced-motion:reduce){
+  .rv{filter:none;transform:none;transition:opacity .2s ease}
+  .stat:hover,.g-cell:hover,.b-cell:hover,.btn:hover{transform:none}
+  *{scroll-behavior:auto!important}
+}
+@media (prefers-reduced-transparency:reduce){
+  header,header.scrolled{background:#fff!important;backdrop-filter:none;-webkit-backdrop-filter:none}
+  .stat,.btn-ghost{background:#fff!important;backdrop-filter:none;-webkit-backdrop-filter:none}
+}
+@media (prefers-contrast:more){
+  .g-cell,.b-cell,.p-step,.weg,.stat{border:1px solid #1d1d1f}
+  .muted,.lead,.hero-sub{color:#1d1d1f!important}
+}
+footer.foot .links{flex-wrap:wrap;gap:.5rem 1.4rem}
+@media (max-width:640px){.stats{margin-top:-2.5rem}.hero .wrap{padding-top:6rem}}
+</style>
 
 <header>
   <nav class="nav" aria-label="Hauptnavigation">
@@ -628,5 +698,12 @@ footer.foot img{filter:brightness(0) opacity(.55)}
   })();
 </script>
 
+<script>
+  (function(){ /* Kopfzeile wird beim Scrollen kompakter und etwas deckender */
+    var h=document.querySelector('header'); if(!h) return;
+    function f(){ h.classList.toggle('scrolled', window.scrollY>12); }
+    f(); window.addEventListener('scroll',f,{passive:true});
+  })();
+</script>
 </body>
 </html>

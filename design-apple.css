@@ -1,0 +1,40 @@
+/* Apple-Stil fuer alle Unterseiten (Stand 09.12.2026).
+   Zum Zuruecksetzen: die Zeile <link rel="stylesheet" href="/design-apple.css"> aus den Seiten entfernen
+   oder den Git-Tag design-alt-beige auschecken. */
+:root{--ink:#1d1d1f;--ink-soft:#424245;--paper:#ffffff;--paper-deep:#f5f5f7;--muted:#6e6e73;--line:#d2d2d7;
+  --spring:cubic-bezier(.22,1,.36,1);--shadow-s:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.06);--shadow-l:0 2px 4px rgba(0,0,0,.04),0 24px 60px rgba(0,0,0,.10)}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue","Segoe UI",system-ui,Arial,sans-serif;font-size:1.0625rem;line-height:1.5;letter-spacing:-.011em}
+/* Kopfzeile: Glas, keine harte Linie */
+header{background:rgba(255,255,255,.66)!important;backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border-bottom:0!important;box-shadow:0 1px 0 rgba(0,0,0,.05)}
+.nav a.back{font-weight:500;transition:color .2s}
+/* Schrift: gross = enger, klein = lockerer */
+h1{font-family:inherit!important;font-weight:700!important;font-size:clamp(2.2rem,5.6vw,4rem)!important;letter-spacing:-.04em!important;line-height:1.05!important}
+article h2,.art-card h2,.beschr .kopf,.jl-titel,.brand{font-family:inherit!important;font-weight:700!important;letter-spacing:-.025em!important}
+article h2{font-size:clamp(1.5rem,2.6vw,1.9rem)!important;line-height:1.15}
+article h3{font-weight:600}
+.mono,.art-card .k,#zaehler{font-family:inherit!important;font-size:.875rem!important;letter-spacing:0!important;text-transform:none!important;font-weight:600}
+.lead{font-size:clamp(1.15rem,2vw,1.4rem)!important;line-height:1.4!important;letter-spacing:-.016em;color:var(--ink-soft)}
+article p,.beschr p,.beschr li{letter-spacing:-.008em}
+/* Knoepfe: rund, Rueckmeldung beim Druecken */
+.btn,.abschluss a,.cta a{border-radius:980px!important;font-weight:500!important;font-size:1rem!important;padding:.75rem 1.5rem;transition:transform .25s var(--spring),box-shadow .25s var(--spring),background .2s}
+.btn.pri,.btn-coral{background:linear-gradient(180deg,#f3a583,#ea8c64)!important;box-shadow:0 8px 22px rgba(239,152,115,.38);color:#1d1d1f}
+.btn.sec,.btn-line{border-color:#86868b!important;color:var(--ink)!important;background:transparent}
+.btn:hover,.abschluss a:hover{transform:translateY(-1px)}
+.btn:active,.abschluss a:active{transform:scale(.97);transition-duration:.1s}
+/* Karten: Flaeche, weiche Rundung, Anhebung wie eine Feder */
+.karte,.jl-card,.art-card{background:var(--paper-deep)!important;border:0!important;border-radius:24px!important;box-shadow:none;transition:transform .5s var(--spring),box-shadow .5s var(--spring),background .3s}
+.karte:hover,.jl-card:hover,.art-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-l);background:#fff!important}
+.art-card{padding:2rem 2.1rem!important}
+.facts{border-color:var(--line)!important}
+.facts b{font-family:inherit!important;font-weight:700!important;letter-spacing:-.035em}
+/* Abschluss-Kasten */
+.abschluss{border-radius:28px!important;padding:2.4rem 2.6rem!important}
+/* Fragen und Antworten */
+details{border-bottom-color:var(--line)!important}
+details summary{font-weight:600!important}
+article a.in,.mehr a{text-decoration-color:rgba(217,114,71,.5)}
+footer{border-top:1px solid var(--line)!important}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid rgba(239,152,115,.7)!important;outline-offset:3px;border-radius:10px}
+@media (prefers-reduced-motion:reduce){.karte:hover,.jl-card:hover,.art-card:hover,.btn:hover{transform:none}*{transition-duration:.01ms!important}}
+@media (prefers-reduced-transparency:reduce){header{background:#fff!important;backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media (prefers-contrast:more){.karte,.jl-card,.art-card{border:1px solid #1d1d1f!important}}

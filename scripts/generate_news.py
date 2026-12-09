@@ -111,6 +111,7 @@ def seite(n):
 <style>
 {CSS}
 </style>
+<link rel="stylesheet" href="/design-apple.css">
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>

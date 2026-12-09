@@ -154,6 +154,7 @@ def seite(titel, beschreibung, kanonisch, kopf_extra, body):
 <meta property="og:image:alt" content="YSC Senol Consulting — Personalberatung für TGA &amp; Bau">
 <meta name="twitter:card" content="summary_large_image">
 <style>{STIL}</style>
+<link rel="stylesheet" href="/design-apple.css">
 {kopf_extra}
 </head>
 <body>
